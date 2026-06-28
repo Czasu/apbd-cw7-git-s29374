@@ -1,0 +1,45 @@
+@model IReadOnlyCollection<Ticket>
+
+@{
+    ViewData["Title"] = "Tickets";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Tickets</h1>
+    <a class="btn btn-primary" asp-controller="Tickets" asp-action="Create">New ticket</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No tickets yet.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th class="text-end">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var ticket in Model)
+        {
+            <tr>
+                <td>@ticket.Title</td>
+                <td>
+                    <span class="badge @(ticket.Status == TicketStatus.Closed ? "bg-secondary" : "bg-success")">
+                        @ticket.Status
+                    </span>
+                </td>
+                <td>@ticket.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" asp-controller="Tickets" asp-action="Details" asp-route-id="@ticket.Id">Details</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

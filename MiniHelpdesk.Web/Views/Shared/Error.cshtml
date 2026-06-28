@@ -1,0 +1,15 @@
+@model ErrorViewModel
+
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="h3 text-danger">Something went wrong.</h1>
+<p>The application could not complete this request. Try again later.</p>
+
+@if (Model.ShowRequestId)
+{
+    <p class="text-muted">
+        Request ID: <code>@Model.RequestId</code>
+    </p>
+}
